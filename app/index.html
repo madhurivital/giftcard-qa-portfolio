@@ -4,9 +4,108 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gift Card QA Storefront</title>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <h1 data-testid="app-title">Gift Card QA Storefront</h1>
-  <p data-testid="status-text">Day 1 starter page is live.</p>
+  <header class="topbar">
+    <div>
+      <h1 data-testid="app-title">Gift Card QA Storefront</h1>
+      <p class="subtitle" data-testid="status-text">Simulated storefront for manual &amp; Playwright QA testing</p>
+    </div>
+    <nav class="nav-tabs" aria-label="Store sections">
+      <button type="button" class="tab-btn active" data-tab="catalog" data-testid="tab-catalog">
+        Catalog
+      </button>
+      <button type="button" class="tab-btn" data-tab="orders" data-testid="tab-orders">
+        Order History (<span data-testid="order-count">0</span>)
+      </button>
+      <button type="button" class="cart-btn" data-testid="open-cart-btn">
+        Cart (<span data-testid="cart-count">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="catalog-view" data-testid="catalog-view">
+      <div class="filters">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search gift cards..."
+          data-testid="search-input"
+        />
+        <select id="category-filter" data-testid="category-filter">
+          <option value="all">All Categories</option>
+          <option value="Dining">Dining</option>
+          <option value="Travel">Travel</option>
+          <option value="Retail">Retail</option>
+          <option value="Entertainment">Entertainment</option>
+        </select>
+      </div>
+
+      <div id="catalog-grid" class="grid" data-testid="catalog-grid"></div>
+      <p id="empty-catalog" class="empty-state hidden" data-testid="empty-catalog">
+        No gift cards match your filter.
+      </p>
+    </section>
+
+    <section id="orders-view" class="hidden" data-testid="orders-view">
+      <div class="section-header">
+        <h2>Order History</h2>
+        <button type="button" class="secondary-btn" id="clear-history-btn" data-testid="clear-history-btn">
+          Clear History
+        </button>
+      </div>
+      <div id="orders-list" data-testid="orders-list"></div>
+      <p id="empty-orders" class="empty-state" data-testid="empty-orders">
+        No orders yet. Complete a checkout to see it here.
+      </p>
+    </section>
+  </main>
+
+  <aside id="cart-drawer" class="drawer hidden" data-testid="cart-drawer">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button type="button" id="close-cart-btn" data-testid="close-cart-btn">Close</button>
+    </div>
+
+    <div id="cart-items" data-testid="cart-items"></div>
+    <p id="empty-cart" class="empty-state" data-testid="empty-cart">Your cart is empty.</p>
+
+    <div class="promo-box">
+      <label for="promo-input">Promo Code (try <code>SAVE10</code> or <code>EXPIRED</code>)</label>
+      <div class="row">
+        <input type="text" id="promo-input" placeholder="Enter promo code" data-testid="promo-input" />
+        <button type="button" id="apply-promo-btn" data-testid="apply-promo-btn">Apply</button>
+      </div>
+      <p id="promo-message" class="feedback" data-testid="promo-message"></p>
+    </div>
+
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><strong data-testid="cart-subtotal">$0.00</strong></div>
+      <div class="row"><span>Discount</span><strong data-testid="cart-discount">-$0.00</strong></div>
+      <div class="row total-row"><span>Total</span><strong data-testid="cart-total">$0.00</strong></div>
+    </div>
+
+    <form id="checkout-form" class="checkout-form" data-testid="checkout-form">
+      <h3>Simulated Checkout</h3>
+      <label for="buyer-email">Recipient / Buyer Email</label>
+      <input type="email" id="buyer-email" placeholder="qa@example.com" data-testid="buyer-email" />
+
+      <label for="outcome-select">Payment Simulation Outcome</label>
+      <select id="outcome-select" data-testid="outcome-select">
+        <option value="approved">Approved</option>
+        <option value="declined">Declined (Insufficient Funds)</option>
+        <option value="timeout">Timeout (Gateway Error)</option>
+      </select>
+
+      <button type="submit" class="primary-btn" id="checkout-btn" data-testid="checkout-btn">
+        Pay Now
+      </button>
+      <p id="checkout-feedback" class="feedback" data-testid="checkout-feedback"></p>
+    </form>
+  </aside>
+
+  <script src="./app.js"></script>
 </body>
 </html>
