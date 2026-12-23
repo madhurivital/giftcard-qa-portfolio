@@ -17,10 +17,10 @@
         Catalog
       </button>
       <button type="button" class="tab-btn" data-tab="orders" data-testid="tab-orders">
-        Order History (<span data-testid="order-count">0</span>)
+        Order History (<span id="order-count" data-testid="order-count">0</span>)
       </button>
       <button type="button" class="cart-btn" data-testid="open-cart-btn">
-        Cart (<span data-testid="cart-count">0</span>)
+        Cart (<span id="cart-count" data-testid="cart-count">0</span>)
       </button>
     </nav>
   </header>
@@ -82,9 +82,9 @@
     </div>
 
     <div class="totals">
-      <div class="row"><span>Subtotal</span><strong data-testid="cart-subtotal">$0.00</strong></div>
-      <div class="row"><span>Discount</span><strong data-testid="cart-discount">-$0.00</strong></div>
-      <div class="row total-row"><span>Total</span><strong data-testid="cart-total">$0.00</strong></div>
+      <div class="row"><span>Subtotal</span><strong id="cart-subtotal" data-testid="cart-subtotal">$0.00</strong></div>
+      <div class="row"><span>Discount</span><strong id="cart-discount" data-testid="cart-discount">-$0.00</strong></div>
+      <div class="row total-row"><span>Total</span><strong id="cart-total" data-testid="cart-total">$0.00</strong></div>
     </div>
 
     <form id="checkout-form" class="checkout-form" data-testid="checkout-form">
